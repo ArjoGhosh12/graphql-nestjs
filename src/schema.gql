@@ -1,0 +1,36 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Comments {
+  id: Int!
+  text: String!
+  postId: Int!
+}
+
+type Post {
+  id: Int!
+  title: String!
+  content: String!
+  comments: [Comments!]
+}
+
+type Query {
+  posts: [Post!]!
+  post(id: Int!): Post!
+}
+
+type Mutation {
+  createPost(data: CreatePostInput!): Post!
+  createComment(data: CreateCommentInput!): Comments!
+}
+
+input CreatePostInput {
+  title: String!
+  content: String!
+}
+
+input CreateCommentInput {
+  text: String!
+  postId: Int!
+}
